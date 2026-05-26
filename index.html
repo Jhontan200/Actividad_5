@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación de Inversiones - Sistema Experto</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .paso-contenido {
+            display: none;
+        }
+
+        .paso-contenido.activo {
+            display: block;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-950 text-gray-100 min-h-screen font-sans antialiased">
+
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <header class="text-center mb-8 border-b border-gray-800 pb-6">
+            <h1 class="text-2xl font-black text-white tracking-wide mb-2 uppercase">Asesor de Inversiones Inteligente
+            </h1>
+            <p class="text-gray-400 text-sm">Sistema Experto basado en Factores de Certeza</p>
+        </header>
+
+        <div class="mb-8 bg-gray-900 p-4 rounded-xl border border-gray-800">
+            <div class="flex justify-between text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
+                <span id="indicador-paso-1" class="text-emerald-400">1. Liquidez</span>
+                <span id="indicador-paso-2">2. Riesgo</span>
+                <span id="indicador-paso-3">3. Contexto</span>
+                <span id="indicador-paso-4">4. Alertas</span>
+            </div>
+            <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                <div id="barra-progreso" class="bg-emerald-500 h-full transition-all duration-300" style="width: 25%">
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div id="columna-formulario" class="md:col-span-3 transition-all duration-500">
+                <form id="formulario-pasos"
+                    class="bg-gray-900 p-6 rounded-xl shadow-2xl border border-gray-800 min-h-[380px] flex flex-col justify-between">
+
+                    <div id="paso-1" class="paso-contenido activo space-y-5">
+                        <h2 class="text-lg font-bold text-emerald-400 mb-4">Paso 1: Perfil de Liquidez</h2>
+
+                        <div class="relative">
+                            <div class="flex items-center space-x-2 mb-1">
+                                <label class="text-sm font-medium text-gray-300">¿Necesita acceder al dinero en menos de
+                                    12 meses?</label>
+                                <div
+                                    class="group relative cursor-pointer text-gray-400 hover:text-emerald-400 text-xs bg-gray-800 border border-gray-700 rounded-full w-5 h-5 flex items-center justify-center font-bold">
+                                    ?
+                                    <span
+                                        class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-gray-800 border border-emerald-500/30 text-gray-200 text-xs rounded-lg shadow-2xl hidden group-hover:block z-50 normal-case font-normal leading-relaxed opacity-100">Si
+                                        planea usar este dinero para gastos cotidianos, deudas previas o compras
+                                        importantes dentro de este año, elija que SÍ.</span>
+                                </div>
+                            </div>
+                            <select id="evidencia-r1"
+                                class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+                                <option value="no">No, puedo mantenerlo a mediano/largo plazo</option>
+                                <option value="si">Sí, requiero disponibilidad antes del año</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center space-x-2 mb-1">
+                                <label class="text-sm font-medium text-gray-300">¿Necesita liquidez inmediata para
+                                    emergencias?</label>
+                                <div
+                                    class="group relative cursor-pointer text-gray-400 hover:text-emerald-400 text-xs bg-gray-800 border border-gray-700 rounded-full w-5 h-5 flex items-center justify-center font-bold">
+                                    ?
+                                    <span
+                                        class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-gray-800 border border-emerald-500/30 text-gray-200 text-xs rounded-lg shadow-2xl hidden group-hover:block z-50 normal-case font-normal leading-relaxed opacity-100">Responda
+                                        SÍ si actualmente no cuenta con un fondo de dinero separado exclusivamente para
+                                        imprevistos de salud o contingencias familiares urgentes.</span>
+                                </div>
+                            </div>
+                            <select id="evidencia-r2"
+                                class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+                                <option value="no">No lo necesito de inmediato</option>
+                                <option value="si">Sí, de forma prioritaria y urgente</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center space-x-2 mb-1">
+                                <label class="text-sm font-medium text-gray-300">¿Posee capacidad de ahorro mensual
+                                    estable?</label>
+                                <div
+                                    class="group relative cursor-pointer text-gray-400 hover:text-emerald-400 text-xs bg-gray-800 border border-gray-700 rounded-full w-5 h-5 flex items-center justify-center font-bold">
+                                    ?
+                                    <span
+                                        class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-gray-800 border border-emerald-500/30 text-gray-200 text-xs rounded-lg shadow-2xl hidden group-hover:block z-50 normal-case font-normal leading-relaxed opacity-100">Evalúe
+                                        si al final de cada mes, tras cumplir con todas sus obligaciones y gastos
+                                        básicos, le sobra dinero de forma constante para guardar.</span>
+                                </div>
+                            </div>
+                            <select id="evidencia-r3"
+                                class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+                                <option value="si">Sí, logro ahorrar constantemente</option>
+                                <option value="no">No tengo un remanente mensual fijo</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center space-x-2 mb-1">
+                                <label class="text-sm font-medium text-gray-300">¿Puede mantener el capital a largo
+                                    plazo?</label>
+                                <div
+                                    class="group relative cursor-pointer text-gray-400 hover:text-emerald-400 text-xs bg-gray-800 border border-gray-700 rounded-full w-5 h-5 flex items-center justify-center font-bold">
+                                    ?
+                                    <span
+                                        class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-gray-800 border border-emerald-500/30 text-gray-200 text-xs rounded-lg shadow-2xl hidden group-hover:block z-50 normal-case font-normal leading-relaxed opacity-100">Esto
+                                        significa tener la capacidad financiera de dejar el dinero invertido de 2 a 5
+                                        años sin realizar retiros, maximizando los rendimientos.</span>
+                                </div>
+                            </div>
+                            <select id="evidencia-r4"
+                                class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+                                <option value="si">Sí, puedo comprometerlo a largo plazo</option>
+                                <option value="no">No, prefiero recuperarlo pronto</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="paso-2" class="paso-contenido space-y-5">
+                        <h2 class="text-lg font-bold text-emerald-400 mb-4">Paso 2: Perfil de Riesgo y Experiencia</h2>
+
+                        <div>
+                            <div class="flex items-center space-x-2 mb-1">
+                                <label class="text-sm font-medium text-gray-300">¿Cuál es su tolerancia a las
+                                    fluctuaciones del mercado?</label>
+                                <div
+                                    class="group relative cursor-pointer text-gray-400 hover:text-emerald-400 text-xs bg-gray-800 border border-gray-700 rounded-full w-5 h-5 flex items-center justify-center font-bold">
+                                    ?
+                                    <span
+                                        class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-gray-800 border border-emerald-500/30 text-gray-200 text-xs rounded-lg shadow-2xl hidden group-hover:block z-50 normal-case font-normal leading-relaxed opacity-100">Conservador:
+                                        Prefiere ganancias bajas pero seguras. Arriesgado: Tolera caídas temporales en
+                                        los saldos con la expectativa de obtener mayores ganancias a futuro.</span>
+                                </div>
+                            </div>
+                            <select id="evidencia-perfil-riesgo"
+                                class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+                                <option value="conservador">Conservador (Prefiero seguridad absoluta)</option>
+                                <option value="arriesgado">Arriesgado (Acepto variaciones del mercado)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center space-x-2 mb-1">
+                                <label class="text-sm font-medium text-gray-300">Nivel de conocimiento en
+                                    inversiones</label>
+                                <div
+                                    class="group relative cursor-pointer text-gray-400 hover:text-emerald-400 text-xs bg-gray-800 border border-gray-700 rounded-full w-5 h-5 flex items-center justify-center font-bold">
+                                    ?
+                                    <span
+                                        class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-gray-800 border border-emerald-500/30 text-gray-200 text-xs rounded-lg shadow-2xl hidden group-hover:block z-50 normal-case font-normal leading-relaxed opacity-100">Seleccione
+                                        "Posee" si comprende conceptos como interés compuesto, funcionamiento de un DPF
+                                        o la diferencia entre renta fija y fondos mutuos.</span>
+                                </div>
+                            </div>
+                            <select id="evidencia-experiencia"
+                                class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+                                <option value="ninguna">Poca o ninguna experiencia previa</option>
+                                <option value="posee">Posee conocimientos teóricos o prácticos</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="paso-3" class="paso-contenido space-y-5">
+                        <h2 class="text-lg font-bold text-emerald-400 mb-4">Paso 3: Entorno y Contexto Económico</h2>
+
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <div class="flex items-center space-x-2">
+                                    <label class="text-sm font-medium text-gray-300">Liquidez del sistema
+                                        financiero</label>
+                                    <div
+                                        class="group relative cursor-pointer text-gray-400 hover:text-emerald-400 text-xs bg-gray-800 border border-gray-700 rounded-full w-5 h-5 flex items-center justify-center font-bold">
+                                        ?
+                                        <span
+                                            class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-gray-800 border border-emerald-500/30 text-gray-200 text-xs rounded-lg shadow-2xl hidden group-hover:block z-50 normal-case font-normal leading-relaxed opacity-100">Disponibilidad
+                                            de efectivo circulante en los bancos del país. Una alta liquidez facilita
+                                            que los bancos paguen tasas estables y cumplan sus compromisos.</span>
+                                    </div>
+                                </div>
+                                <span id="valor-r9"
+                                    class="text-xs font-bold bg-gray-800 px-2 py-0.5 rounded text-gray-400">Normal</span>
+                            </div>
+                            <input type="range" id="evidencia-r9" min="-1" max="1" step="0.1" value="0"
+                                class="w-full accent-emerald-500 bg-gray-800 h-2 rounded-lg appearance-none cursor-pointer">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <div class="flex items-center space-x-2">
+                                    <label class="text-sm font-medium text-gray-300">Índice de morosidad
+                                        bancaria</label>
+                                    <div
+                                        class="group relative cursor-pointer text-gray-400 hover:text-emerald-400 text-xs bg-gray-800 border border-gray-700 rounded-full w-5 h-5 flex items-center justify-center font-bold">
+                                        ?
+                                        <span
+                                            class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-gray-800 border border-emerald-500/30 text-gray-200 text-xs rounded-lg shadow-2xl hidden group-hover:block z-50 normal-case font-normal leading-relaxed opacity-100">Mide
+                                            el porcentaje de deudores que no pagan sus créditos a tiempo en el país. Si
+                                            la morosidad sube (valores positivos), el riesgo del sistema aumenta.</span>
+                                    </div>
+                                </div>
+                                <span id="valor-r10"
+                                    class="text-xs font-bold bg-gray-800 px-2 py-0.5 rounded text-gray-400">Normal</span>
+                            </div>
+                            <input type="range" id="evidencia-r10" min="-1" max="1" step="0.1" value="0"
+                                class="w-full accent-emerald-500 bg-gray-800 h-2 rounded-lg appearance-none cursor-pointer">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <div class="flex items-center space-x-2">
+                                    <label class="text-sm font-medium text-gray-300">Estabilidad macroeconómica
+                                        general</label>
+                                    <div
+                                        class="group relative cursor-pointer text-gray-400 hover:text-emerald-400 text-xs bg-gray-800 border border-gray-700 rounded-full w-5 h-5 flex items-center justify-center font-bold">
+                                        ?
+                                        <span
+                                            class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-gray-800 border border-emerald-500/30 text-gray-200 text-xs rounded-lg shadow-2xl hidden group-hover:block z-50 normal-case font-normal leading-relaxed opacity-100">Valores
+                                            positivos indican inflación bajo control y dinamismo económico. Valores
+                                            negativos implican alta volatilidad y riesgo de pérdidas.</span>
+                                    </div>
+                                </div>
+                                <span id="valor-r11"
+                                    class="text-xs font-bold bg-gray-800 px-2 py-0.5 rounded text-gray-400">Estable</span>
+                            </div>
+                            <input type="range" id="evidencia-r11" min="-1" max="1" step="0.1" value="0"
+                                class="w-full accent-emerald-500 bg-gray-800 h-2 rounded-lg appearance-none cursor-pointer">
+                        </div>
+                    </div>
+
+                    <div id="paso-4" class="paso-contenido space-y-5">
+                        <h2 class="text-lg font-bold text-emerald-400 mb-4">Paso 4: Exclusiones y Filtros de Seguridad
+                        </h2>
+
+                        <div>
+                            <div class="flex items-center space-x-2 mb-1">
+                                <label class="text-sm font-medium text-gray-300">¿Tiene deudas pendientes con altos
+                                    intereses?</label>
+                                <div
+                                    class="group relative cursor-pointer text-gray-400 hover:text-emerald-400 text-xs bg-gray-800 border border-gray-700 rounded-full w-5 h-5 flex items-center justify-center font-bold">
+                                    ?
+                                    <span
+                                        class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-gray-800 border border-emerald-500/30 text-gray-200 text-xs rounded-lg shadow-2xl hidden group-hover:block z-50 normal-case font-normal leading-relaxed opacity-100">Por
+                                        ejemplo, deudas en tarjetas de crédito o préstamos con tasas altas.
+                                        Financieramente es mejor liquidar estas deudas antes de pensar en
+                                        invertir.</span>
+                                </div>
+                            </div>
+                            <select id="evidencia-r13"
+                                class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+                                <option value="no">No poseo deudas pesadas</option>
+                                <option value="si">Sí, tengo deudas con altos intereses</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center space-x-2 mb-1">
+                                <label class="text-sm font-medium text-gray-300">¿Cuenta con ingresos mensuales
+                                    previsibles?</label>
+                                <div
+                                    class="group relative cursor-pointer text-gray-400 hover:text-emerald-400 text-xs bg-gray-800 border border-gray-700 rounded-full w-5 h-5 flex items-center justify-center font-bold">
+                                    ?
+                                    <span
+                                        class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-gray-800 border border-emerald-500/30 text-gray-200 text-xs rounded-lg shadow-2xl hidden group-hover:block z-50 normal-case font-normal leading-relaxed opacity-100">Disponer
+                                        de un sueldo fijo, rentas aseguradas o contratos profesionales estables que
+                                        mantengan su flujo mensual.</span>
+                                </div>
+                            </div>
+                            <select id="evidencia-r14"
+                                class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+                                <option value="si">Sí, mis ingresos son fijos/estables</option>
+                                <option value="no">No, mis ingresos son sumamente variables</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center space-x-2 mb-1">
+                                <label class="text-sm font-medium text-gray-300">¿Su nivel de incertidumbre personal es
+                                    elevado?</label>
+                                <div
+                                    class="group relative cursor-pointer text-gray-400 hover:text-emerald-400 text-xs bg-gray-800 border border-gray-700 rounded-full w-5 h-5 flex items-center justify-center font-bold">
+                                    ?
+                                    <span
+                                        class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-gray-800 border border-emerald-500/30 text-gray-200 text-xs rounded-lg shadow-2xl hidden group-hover:block z-50 normal-case font-normal leading-relaxed opacity-100">Marque
+                                        SÍ si tiene riesgos de despido inminente, traslados costosos no planificados o
+                                        emergencias familiares latentes en su entorno cercano.</span>
+                                </div>
+                            </div>
+                            <select id="evidencia-r15"
+                                class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+                                <option value="no">Bajo control o normal</option>
+                                <option value="si">Incertidumbre laboral o familiar muy alta</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center pt-6 border-t border-gray-800 mt-6">
+                        <button type="button" id="boton-atras"
+                            class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold rounded-lg text-sm transition-colors invisible">
+                            Atrás
+                        </button>
+                        <button type="button" id="boton-siguiente"
+                            class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-sm transition-colors tracking-wide">
+                            Siguiente
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="columna-resultados"
+                class="hidden md:col-span-1 space-y-6 opacity-0 transition-opacity duration-500">
+                <div class="bg-gray-900 p-5 rounded-xl border border-gray-800 shadow-xl">
+                    <h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-3">Recomendación Final</h3>
+                    <div id="contenedor-principal"
+                        class="text-center p-4 rounded-lg bg-gray-950/50 min-h-[100px] flex flex-col justify-center items-center border border-gray-850">
+                    </div>
+                </div>
+
+                <div class="bg-gray-900 p-5 rounded-xl border border-gray-800 shadow-xl">
+                    <h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-4">Certeza Acumulada</h3>
+                    <div class="space-y-3.5">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-gray-400 font-medium">H1: Renta Fija</span>
+                                <span id="cf-h1" class="text-gray-500 font-bold">0.00%</span>
+                            </div>
+                            <div class="w-full bg-gray-800 h-1.5 rounded-full overflow-hidden">
+                                <div id="barra-h1" class="bg-blue-500 h-full transition-all duration-300"
+                                    style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-gray-400 font-medium">H2: Fondos Inversión</span>
+                                <span id="cf-h2" class="text-gray-500 font-bold">0.00%</span>
+                            </div>
+                            <div class="w-full bg-gray-800 h-1.5 rounded-full overflow-hidden">
+                                <div id="barra-h2" class="bg-amber-500 h-full transition-all duration-300"
+                                    style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-gray-400 font-medium">H3: No Invertir</span>
+                                <span id="cf-h3" class="text-gray-500 font-bold">0.00%</span>
+                            </div>
+                            <div class="w-full bg-gray-800 h-1.5 rounded-full overflow-hidden">
+                                <div id="barra-h3" class="bg-rose-500 h-full transition-all duration-300"
+                                    style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="motor.js"></script>
+    <script src="interfaz.js"></script>
+</body>
+
+</html>
